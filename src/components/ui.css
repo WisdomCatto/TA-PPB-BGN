@@ -1,0 +1,49 @@
+/* ---------- Select (Radix UI) ---------- */
+.select-trigger {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-width: 180px; font: inherit; font-weight: 500; padding: 10px 14px;
+  border: 1px solid #dfe2e7; border-radius: 12px;
+  background: #ffffff; color: #16181d; cursor: pointer; text-align: left;
+}
+.select-trigger:hover { border-color: #5b6472; }
+.select-trigger[data-state='open'] { border-color: #d7261e; }
+.select-trigger[data-placeholder] { color: #5b6472; }
+.form .select-trigger { width: 100%; }
+
+.select-content {
+  z-index: 1000;
+  min-width: var(--radix-select-trigger-width);
+  max-height: min(320px, var(--radix-select-content-available-height));
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #16181d;
+  border: 1px solid #dfe2e7;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(22, 24, 29, 0.18);
+}
+.select-viewport { padding: 6px; background-color: #ffffff; }
+.select-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 12px; border-radius: 8px; cursor: pointer; outline: none; user-select: none;
+  background-color: #ffffff;
+}
+.select-item[data-highlighted] { background-color: #fde7e5; color: #d7261e; }
+.select-item[data-state='checked'] { font-weight: 700; }
+
+/* ---------- Dialog (Radix UI AlertDialog) ---------- */
+.dialog-overlay { position: fixed; inset: 0; background-color: rgba(22, 24, 29, 0.6); z-index: 1000; animation: ui-fade-in .15s ease; }
+.dialog {
+  position: fixed; z-index: 1001; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(92vw, 440px);
+  background-color: #ffffff; color: #16181d;
+  border-radius: 24px; padding: 24px;
+  box-shadow: 0 24px 64px rgba(22, 24, 29, 0.33);
+  display: flex; flex-direction: column; gap: 12px;
+  animation: ui-fade-in .15s ease;
+}
+.dialog-title { font-size: 22px; font-weight: 700; margin: 0; }
+.dialog-desc { color: #5b6472; margin: 0; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 12px; }
+.btn-danger-solid { background: #c0392b; color: #fff; }
+.btn-danger-solid:hover:not(:disabled) { filter: brightness(1.08); }
+@keyframes ui-fade-in { from { opacity: 0; } to { opacity: 1; } }

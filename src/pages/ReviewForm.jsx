@@ -5,6 +5,7 @@ import Icon from '../components/Icon.jsx'
 import ScoreBadge from '../components/ScoreBadge.jsx'
 import { Loading } from '../components/States.jsx'
 import { compressImage, scoreLabel } from '../utils.js'
+import UiSelect from '../components/Select.jsx'
 
 // Pilihan genre (ubah di sini jika ingin menambah/mengurangi)
 export const GENRES = [
@@ -123,13 +124,16 @@ function ReviewForm() {
         <fieldset>
           <legend>2. Profil game</legend>
           <label>Nama game
-            <input value={form.name} onChange={set('name')} placeholder="mis. Elden Ring" required />
+            <input value={form.name} onChange={set('name')} placeholder="nama nama nama" required />
           </label>
           <label>Genre
-            <select value={form.genre} onChange={set('genre')} required>
-              <option value="" disabled>Pilih genre…</option>
-              {options.map((g) => <option key={g} value={g}>{g}</option>)}
-            </select>
+            <UiSelect
+              ariaLabel="Genre"
+              value={form.genre}
+              onChange={(v) => setForm((f) => ({ ...f, genre: v }))}
+              placeholder="Pilih genre…"
+              options={options.map((g) => ({ value: g, label: g }))}
+            />
           </label>
         </fieldset>
 

@@ -3,6 +3,7 @@ import { api } from '../api/client.js'
 import { useAsync } from '../hooks/useAsync.js'
 import ReviewCard from '../components/ReviewCard.jsx'
 import { Empty, ErrorState, Loading } from '../components/States.jsx'
+import UiSelect from '../components/Select.jsx'
 
 // Halaman utama #1: daftar review (klik item -> /reviews/:id)
 function Reviews() {
@@ -36,17 +37,24 @@ function Reviews() {
 
       <div className="toolbar">
         <input type="search" placeholder="Cari nama game…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Cari game" />
-        <select value={genre} onChange={(e) => setGenre(e.target.value)} aria-label="Filter genre">
-          <option value="">Semua genre</option>
-          {genres.map((g) => <option key={g} value={g}>{g}</option>)}
-        </select>
-        <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Urutkan">
-          <option value="latest">Terbaru</option>
-          <option value="score">Skor tertinggi</option>
-          <option value="name">Nama A–Z</option>
-        </select>
+        <UiSelect
+          ariaLabel="Filter genre"
+          value={genre || 'all'}
+          onChange={(v) => setGenre(v === 'all' ? '' : v)}
+          options={[{ value: 'all', label: 'Semua genre' }, ...genres.map((g) => ({ value: g, label: g }))]}
+        />
+        <UiSelect
+          ariaLabel="Urutkan"
+          value={sort}
+          onChange={setSort}
+          options={[
+            { value: 'latest', label: 'Terbaru' },
+            { value: 'score', label: 'Skor tertinggi' },
+            { value: 'name', label: 'Nama A–Z' },
+          ]}
+        />
       </div>
-
+      
       <section>
         <div className="list-head">
           <h2>Daftar review</h2>

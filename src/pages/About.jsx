@@ -1,3 +1,6 @@
+import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext.jsx'
+
 const ENDPOINTS = [
   ['GET', '/api/reviews', 'Daftar review (opsional ?genre=)', 'Publik'],
   ['GET', '/api/reviews/:id', 'Detail review', 'Publik'],
@@ -11,6 +14,7 @@ const ENDPOINTS = [
 
 // Halaman Profile / About aplikasi
 function About() {
+  const { user } = useAuth()
   return (
     <div className="page">
       <section className="masthead">
@@ -26,9 +30,9 @@ function About() {
           <h2>Fitur</h2>
           <ul>
             <li>Daftar review &amp; detail review</li>
-            <li>Filter per genre &amp; detail genre</li>
-            <li>Admin: membuat review</li>
-            <li>Dapat di-install &amp; tetap bisa saat offline</li>
+            <li>Jelajah per genre &amp; detail genre</li>
+            <li>Admin: gambar, profil game, skor, penjelasan</li>
+            <li>Dapat di-install &amp; tetap terbuka saat offline</li>
           </ul>
         </section>
         <section className="card prose">
@@ -42,10 +46,16 @@ function About() {
         </section>
         <section className="card prose">
           <h2>Pengembang</h2>
-          <p>Bagus Ariiq Ambiya</p>
-          <p>21120124140151</p>
+          <p>Praktikum Pemrograman Perangkat Bergerak — Kelompok xx</p>
+          <p className="meta">Ganti dengan nama &amp; NIM anggota kelompok Anda.</p>
         </section>
       </div>
+
+              <div className="actions">
+          <Link to="/admin" className="btn btn-tonal">
+            {user ? 'Buka dashboard admin' : 'Masuk Admin'}
+          </Link>
+        </div>
     </div>
   )
 }

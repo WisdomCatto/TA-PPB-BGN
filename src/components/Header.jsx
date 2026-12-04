@@ -10,21 +10,17 @@ export default function Header() {
           <img src="/favicon.svg" alt="" className="brand-logo" />
           <span className="brand-text">
             <strong>Bukan iGN</strong>
-            <small>Jadi enggak bisa dibayar buat ngasih nilai tinggi</small>
+            <small>Review game, versi kita</small>
           </span>
         </Link>
         <div className="topbar-right">
-          {user ? (
+          {user && (
             <>
               <span className="pill">Admin · {user.username}</span>
               <button className="btn btn-text" onClick={logout}>
                 Keluar
               </button>
             </>
-          ) : (
-            <Link className="btn btn-text" to="/admin">
-              Masuk Admin
-            </Link>
           )}
         </div>
       </div>
